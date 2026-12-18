@@ -85,6 +85,7 @@ header {
 }
 
 .brand {
+	color: var(--ink);
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
@@ -94,11 +95,7 @@ header {
 	letter-spacing: -.06em;
 }
 
-.brand-text {
-	color: var(--ink);
-}
-
-.brand-text span {
+.brand span {
 	color: var(--green);
 }
 
