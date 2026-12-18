@@ -22,6 +22,17 @@ fetch(window.location.pathname.includes('/Articoli/')
             link.href = inArticles ? '../index.html' : './index.html';
         });
 
+        document.querySelectorAll('footer .brand').forEach(brand => {
+            if (!brand.querySelector('.brand-icon')) {
+                const icon = document.createElement('img');
+                icon.className = 'brand-icon';
+                icon.src = inArticles ? '../favicon.ico' : './favicon.ico';
+                icon.alt = '';
+                icon.setAttribute('aria-hidden', 'true');
+                brand.prepend(icon);
+            }
+        });
+
         const hamburger = container.querySelector('#myHamburger');
         const menu = container.querySelector('#myHamburgerMenu');
 
