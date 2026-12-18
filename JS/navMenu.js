@@ -1,4 +1,6 @@
-fetch('/navMenu.html')
+fetch(window.location.pathname.includes('/Articoli/')
+    ? '../navMenu.html'
+    : './navMenu.html')
     .then(response => response.text())
     .then(data => {
         const container = document.getElementById('nav-container');
@@ -10,6 +12,10 @@ fetch('/navMenu.html')
 
         const hamburger = container.querySelector('#myHamburger');
         const menu = container.querySelector('#myHamburgerMenu');
+
+        if (!hamburger || !menu) {
+            return;
+        }
 
         hamburger.addEventListener('click', event => {
             event.preventDefault();

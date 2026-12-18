@@ -1,5 +1,5 @@
 function generaBreadcrumb() {
-    if (window.location.pathname === '/' || window.location.pathname.endsWith('/index.html')) {
+    if (window.location.pathname.endsWith('/') || window.location.pathname.endsWith('/index.html')) {
         return;
     }
 
@@ -19,7 +19,10 @@ function generaBreadcrumb() {
     }
 
     const pathArray = window.location.pathname.split('/').filter(Boolean);
-    let html = '<a href="/">Home</a>';
+    const homeUrl = window.location.pathname.includes('/Articoli/')
+        ? '../index.html'
+        : './index.html';
+    let html = `<a href="${homeUrl}">Home</a>`;
     let fullPath = '';
 
     pathArray.forEach((segment, index) => {
