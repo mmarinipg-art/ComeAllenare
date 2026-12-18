@@ -85,14 +85,28 @@ header {
 }
 
 .brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
 	font-family: Verdana, Geneva, sans-serif;
 	font-size: 1.8rem;
 	font-weight: 700;
 	letter-spacing: -.06em;
 }
 
-.brand span {
+.brand-text {
+	color: var(--ink);
+}
+
+.brand-text span {
 	color: var(--green);
+}
+
+.brand-icon {
+	width: 36px;
+	height: 36px;
+	object-fit: contain;
+	flex: 0 0 auto;
 }
 
 nav {

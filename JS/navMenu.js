@@ -10,6 +10,18 @@ fetch(window.location.pathname.includes('/Articoli/')
 
         container.innerHTML = data;
 
+        const inArticles = window.location.pathname.includes('/Articoli/');
+        const brandIcon = container.querySelector('.brand-icon');
+        const brandLinks = container.querySelectorAll('.brand, nav.menu a');
+
+        if (brandIcon) {
+            brandIcon.src = inArticles ? '../favicon.ico' : './favicon.ico';
+        }
+
+        brandLinks.forEach(link => {
+            link.href = inArticles ? '../index.html' : './index.html';
+        });
+
         const hamburger = container.querySelector('#myHamburger');
         const menu = container.querySelector('#myHamburgerMenu');
 
