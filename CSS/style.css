@@ -471,9 +471,12 @@ h2 {
 
 .header-category, .header-category_sub1 {
 	display:flex;
-    grid-area: header-category;
-	text-align: center;
+	justify-content: center;
 	align-items: center;
+	width: 100%;
+	min-height: 64px;
+	text-align: center;
+    grid-area: header-category;
 	border-radius: 8px;
 	background-color: #D3E8DC;
 }
@@ -485,8 +488,12 @@ h2 {
 
 
 .header-category h3, .header-category_sub1 h3 {
-	margin-top:auto;
-	margin-bottom:auto;
+	width: 100%;
+	min-height: 64px;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .content-category-1,
