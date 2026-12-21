@@ -1,6 +1,6 @@
-fetch(window.location.pathname.includes('/Articoli/')
-    ? '../navMenu.html'
-    : './navMenu.html')
+const siteRoot = new URL('../', document.currentScript.src);
+
+fetch(new URL('navMenu.html', siteRoot))
     .then(response => response.text())
     .then(data => {
         const container = document.getElementById('nav-container');
@@ -10,23 +10,22 @@ fetch(window.location.pathname.includes('/Articoli/')
 
         container.innerHTML = data;
 
-        const inArticles = window.location.pathname.includes('/Articoli/');
         const brandIcon = container.querySelector('.brand-icon');
         const brandLinks = container.querySelectorAll('.brand, nav.menu a');
 
         if (brandIcon) {
-            brandIcon.src = inArticles ? '../favicon.ico' : './favicon.ico';
+            brandIcon.src = new URL('favicon.ico', siteRoot).href;
         }
 
         brandLinks.forEach(link => {
-            link.href = inArticles ? '../index.html' : './index.html';
+            link.href = new URL('index.html', siteRoot).href;
         });
 
         document.querySelectorAll('footer .brand').forEach(brand => {
             if (!brand.querySelector('.brand-icon')) {
                 const icon = document.createElement('img');
                 icon.className = 'brand-icon';
-                icon.src = inArticles ? '../favicon.ico' : './favicon.ico';
+                icon.src = new URL('favicon.ico', siteRoot).href;
                 icon.alt = '';
                 icon.setAttribute('aria-hidden', 'true');
                 brand.prepend(icon);
