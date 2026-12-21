@@ -19,8 +19,9 @@ function generaBreadcrumb() {
     }
 
     const pathArray = window.location.pathname.split('/').filter(Boolean);
-    const homeUrl = window.location.pathname.includes('/Articoli/')
-        ? '../index.html'
+    const articlesPathIndex = window.location.pathname.indexOf('/Articoli/');
+    const homeUrl = articlesPathIndex >= 0
+        ? `${window.location.pathname.slice(0, articlesPathIndex)}/index.html`
         : './index.html';
     let html = `<a href="${homeUrl}">Home</a>`;
     let fullPath = '';
