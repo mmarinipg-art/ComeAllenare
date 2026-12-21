@@ -52,6 +52,15 @@ article a {
 	overflow-wrap: anywhere;
 }
 
+article p,
+article li {
+	text-align: justify;
+}
+
+article p {
+	margin-bottom: 1rem;
+}
+
 article img,
 article iframe,
 article video {
