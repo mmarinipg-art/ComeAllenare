@@ -1,3 +1,5 @@
+const breadcrumbScriptUrl = document.currentScript.src;
+
 function generaBreadcrumb() {
     if (window.location.pathname.endsWith('/') || window.location.pathname.endsWith('/index.html')) {
         return;
@@ -19,10 +21,7 @@ function generaBreadcrumb() {
     }
 
     const pathArray = window.location.pathname.split('/').filter(Boolean);
-    const articlesPathIndex = window.location.pathname.indexOf('/Articoli/');
-    const homeUrl = articlesPathIndex >= 0
-        ? `${window.location.pathname.slice(0, articlesPathIndex)}/index.html`
-        : './index.html';
+    const homeUrl = new URL('../index.html', breadcrumbScriptUrl).href;
     let html = `<a href="${homeUrl}">Home</a>`;
     let fullPath = '';
 
