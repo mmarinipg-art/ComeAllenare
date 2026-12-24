@@ -21,7 +21,7 @@ function generaBreadcrumb() {
     }
 
     const pathArray = window.location.pathname.split('/').filter(Boolean);
-    const homeUrl = new URL('../index.html', breadcrumbScriptUrl).href;
+    const homeUrl = '/index.html';
     let html = `<a href="${homeUrl}">Home</a>`;
     let fullPath = '';
 
