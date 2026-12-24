@@ -9,7 +9,7 @@ fetch('/navMenu.html')
         container.innerHTML = data;
 
         const brandIcon = container.querySelector('.brand-icon');
-        const brandLinks = container.querySelectorAll('.brand, nav.menu a');
+        const brandLinks = container.querySelectorAll('.brand, nav.menu ul a');
 
         if (brandIcon) {
             brandIcon.src = '/favicon.ico';
