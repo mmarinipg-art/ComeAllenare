@@ -441,17 +441,17 @@ h2 {
     display: grid;
 	padding: 8px;
     /* grid-template-columns: repeat(3, 1fr); */
-	grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-
-    grid-template-areas:
-        "header-category header-category header-category"
-        "content-category-1 content-category-2 content-category-3"
-		;
-	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+	gap: 16px;
 	background-color: #D3E8DC;
 	border-radius: 16px;
 	min-width: 0;
 	font-size: clamp(0.875rem, 1vw, 1.1rem);
+}
+
+.sub-category-grid > .header-category {
+	grid-area: auto;
+	background-color: #86c19f;
 }
 
 .sub-category-grid .sub-category-grid_sub1 {
@@ -463,9 +463,15 @@ h2 {
 
 .category-grid {
 	display: grid;
+	/* Keep three tracks available for future groups of links by topic. */
 	grid-template-columns: repeat(3, 1fr);
 	gap: 16px;
 	margin: 2vw 0 2vw 0;
+}
+
+.category-grid > .sub-category-grid {
+	/* The current group spans the full row; use grid-column: auto for topic columns. */
+	grid-column: 1 / -1;
 }
 
 
@@ -500,6 +506,8 @@ h2 {
 	width: 100%;
 	min-height: 64px;
 	margin: 0;
+	padding: 8px 6px;
+	text-align: center;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1005,12 +1013,7 @@ footer {
 	}
 
 	.sub-category-grid {
-		grid-template-columns: repeat(1, 1fr);
-		grid-template-areas:
-			"header-category"
-			"content-category-1"
-			"content-category-2"
-			"content-category-3";
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
 	}
 
 	.content-category-1,
