@@ -946,6 +946,10 @@ footer {
 /***********************************************************************/
 
 @media (max-width: 880px) {
+	main .wrap > article {
+		padding-inline: 16px;
+	}
+
 	.topbar {
 		gap: 10px;
 	}
